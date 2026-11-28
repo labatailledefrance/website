@@ -7,8 +7,8 @@ import {
   caracteristiques,
   chaines,
   depots,
-  etat,
   licences,
+  noticeIa,
   scenario,
 } from "./contenu";
 
@@ -96,9 +96,11 @@ export function App() {
 
         <section id="projet">
           <h2>Le projet, et à propos de l'IA...</h2>
-          <p className="texte">
-            <span className="etiquette">{etat.phase}</span> {etat.texte}
-          </p>
+          {noticeIa.paragraphes.map((paragraphe, i) => (
+            <p className="texte" key={i}>
+              {i === 0 && <span className="etiquette">{noticeIa.etiquette}</span>} {paragraphe}
+            </p>
+          ))}
           <p className="texte">
             Tout est sur GitHub, à commencer par la{" "}
             <a href={DOCUMENTATION}>documentation de conception</a>.

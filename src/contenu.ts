@@ -67,10 +67,13 @@ export const chaines = [
 export const boucle =
   "La fumée des incinérateurs attire les zombies. Plus ils brûlent, plus la horde grandit..."
 
-export const etat = {
-  phase: "Conception",
-  texte:
-    "Le jeu est Open-Source. L'IA n'est pas utilisée pour les assets du jeu."
+export const noticeIa = {
+  etiquette: "Pas d'assets par IA.",
+  paragraphes: [
+    "L'intelligence artificielle a rendu le coût du reverse-engineering suffisamment faible pour que la distribution de propriété intellectuelle au format d'un exécutable ne soit plus une option réaliste.",
+    "Le jeu vidéo doit être repensé : ce qui rend un jeu unique ne doit plus se trouver dans ses fichiers pour que ce dernier conserve son identité.",
+    "Dans cette ligne de pensée, La Bataille de France est open-source. Le jeu espère trouver son identité non pas dans le jeu en lui-même, mais dans la communauté qui le fera vivre, en offrant à cette dernière un code permettant de faire évoluer le jeu avec le temps et les envies de chacun.",
+  ],
 };
 
 export const depots = [
