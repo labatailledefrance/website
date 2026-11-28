@@ -13,6 +13,9 @@
   --alerte: #f0b429;
   --px: 4px; /* taille d'un « pixel » des bordures */
   --largeur: 68rem;
+  /* Polices pixel à un seul poids : jamais de font-weight (faux gras). */
+  --police-texte: "VT323", ui-monospace, monospace;
+  --police-titre: "Jersey 10", "VT323", ui-monospace, monospace;
 }
 
 *,
@@ -30,9 +33,9 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: "Pixelify Sans", ui-monospace, monospace;
-  font-size: 20px;
-  line-height: 1.45;
+  font-family: var(--police-texte);
+  font-size: 24px;
+  line-height: 1.3;
   -webkit-font-smoothing: none;
   font-smooth: never;
 }
@@ -48,7 +51,8 @@ a:hover {
 h1,
 h2,
 h3 {
-  font-weight: 700;
+  font-family: var(--police-titre);
+  font-weight: 400;
   line-height: 1.1;
   margin: 0 0 0.6em;
 }
@@ -81,7 +85,8 @@ p {
   border-bottom: var(--px) solid var(--trait);
 }
 .marque {
-  font-weight: 700;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
   color: var(--texte);
   text-decoration: none;
   letter-spacing: 0.1em;
@@ -276,8 +281,8 @@ h1 {
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
   color: var(--fond);
   background: var(--alerte);
 }
@@ -298,7 +303,6 @@ blockquote {
   margin-right: 0.3rem;
   color: var(--fond);
   background: var(--kaki);
-  font-weight: 700;
 }
 .depots {
   border-collapse: collapse;
@@ -331,7 +335,7 @@ blockquote {
 }
 .licences dd {
   margin: 0;
-  font-weight: 700;
+  color: var(--texte);
 }
 
 footer {
@@ -346,7 +350,7 @@ footer {
 /* Téléphone */
 @media (max-width: 800px) {
   body {
-    font-size: 18px;
+    font-size: 20px;
   }
   .accroche {
     grid-template-columns: 1fr;

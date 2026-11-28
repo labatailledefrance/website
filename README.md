@@ -5,7 +5,7 @@ Site vitrine du jeu, publié sur GitHub Pages à la racine du domaine `labataill
 ## Pile
 
 - Vite + React + TypeScript, rendu en statique : `npm run build` produit `dist/`, à servir tel quel.
-- Police pixel : [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) (OFL-1.1), chargée depuis Google Fonts, pas hébergée par le projet (choix assumé : Google voit l'adresse IP des visiteurs).
+- Polices pixel : [VT323](https://fonts.google.com/specimen/VT323) pour le texte, [Jersey 10](https://fonts.google.com/specimen/Jersey+10) pour les titres (OFL-1.1), chargées depuis Google Fonts, pas hébergées par le projet (choix assumé : Google voit l'adresse IP des visiteurs).
 - Code sous AGPL-3.0-or-later (`LICENSE`).
 - Dépendances en versions exactes (`.npmrc` : `save-exact`), scripts d'installation désactivés (`ignore-scripts`).
 
