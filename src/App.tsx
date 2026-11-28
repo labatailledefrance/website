@@ -95,12 +95,12 @@ export function App() {
         </section>
 
         <section id="projet">
-          <h2>Le projet</h2>
+          <h2>Le projet, et à propos de l'IA...</h2>
           <p className="texte">
             <span className="etiquette">{etat.phase}</span> {etat.texte}
           </p>
           <p className="texte">
-            Le jeu est entièrement libre et se construit en public. Tout est sur GitHub, à commencer par la{" "}
+            Tout est sur GitHub, à commencer par la{" "}
             <a href={DOCUMENTATION}>documentation de conception</a>.
           </p>
           <table className="depots">
