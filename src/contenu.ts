@@ -4,53 +4,44 @@ export const ORGANISATION = "https://github.com/labatailledefrance";
 export const DOCUMENTATION = `${ORGANISATION}/documentation`;
 
 export const accroche = {
-  titre: "La Bataille de France",
+  titre: "LA BATAILLE DE FRANCE",
   date: "2030",
-  slogan: "La métropole est tombée. Reprenez-la.",
+  slogan: "10 ans depuis la débacle... l'heure de reconquérir la métropole est venue !",
   resume:
-    "Un jeu de reconquête de la France face aux zombies, à l'échelle 1:1, en temps réel, " +
-    "dans le navigateur. Une seule partie, ouverte à tous.",
+    "MMORTS Open Source à l'échelle 1:1, en temps réel, et dans le navigateur.",
 };
 
 export const scenario = [
-  "L'humanité est en train de perdre, mais elle peut encore gagner : non pas grâce à des " +
-    "super-armes ou à des batailles épiques, mais par une planification rigoureuse, une " +
-    "logistique solide et de lourds sacrifices.",
-  "La métropole est entièrement zombifiée, à l'exception de rares poches de survivants. " +
-    "L'outre-mer a tenu : environ 10 millions d'humains y vivent désormais.",
-  "Une force d'invasion débarque en Normandie. Objectif : reprendre Brest et la base de la " +
-    "FOST, puis, depuis cette tête de pont, reconquérir le territoire national.",
-  "Au large, des navires chargés de civils attendent. Ces colons sont la main-d'œuvre de la " +
-    "reconquête : il faut leur reprendre des villes, les fortifier, les protéger et les " +
-    "approvisionner. Une colonie qui tombe rejoint les zombies.",
+    "En 2020, une épidémie de virus zombie se propage depuis Moscou. La France est dépassée dans son équipement et dans ses doctrines de combat.",
+    "Seulement 7 millions de métropolitains arrivent à évacuer pour rejoindre l'outre-mer.",
+    "10 ans plus tard, la 6e république s'est restructurée. Grâce à une planification communiste de l'économie et un recrutement massif dans les forces armées, l'outre-mer est désormais capable de soutenir la projection d'une force d'invasion vers la métropole et l'effort de guerre qui va en suivre.",
+    "L'heure est venue de libérer la France!"
 ];
 
 export const caracteristiques = [
   {
     titre: "Échelle 1:1",
-    texte:
-      "Distances, bâtiments et relief réels, tirés des données de l'IGN. On zoome du soldat " +
-      "jusqu'à l'espace, de Paris à La Réunion, sans écran de chargement.",
+    texte: "Le globe est simulé à l'échelle réelle. Sans écran de chargement, il est possible de dézoomer depuis Paris, et zoomer à nouveau sur l'île de la Réunion"
   },
   {
     titre: "Temps réel",
-    texte: "Pas de tour, pas d'accélération : une heure de jeu est une heure. Le monde tourne même quand personne n'est connecté.",
+    texte: "Pas de tour, pas d'accélération : une heure de jeu est une heure. Le monde tourne même quand personne n'est connecté."
   },
   {
-    titre: "Une seule partie",
-    texte: "Un serveur unique, dans le navigateur, sans compte. Tout le monde commande tout : le dernier ordre l'emporte.",
+    titre: "Météo en temps réel",
+    texte: "La météo en temps réel de la France est reproduite dans le jeu, même les marées! Planifier minutieusement vos débarquements, et profitez de la pluie pour gérer les incendies."
   },
   {
-    titre: "Des ordres, pas de pilotage",
-    texte: "On commande un soldat comme une armée, par des ordres. Les unités choisissent seules leurs cibles.",
+    titre: "MMO RTS",
+    texte: "Un serveur unique, dans le navigateur, sans avoir à créer de compte. Tout le monde participe à la même guerre!"
   },
   {
-    titre: "Météo et marées réelles",
-    texte: "La météo de Météo-France en direct, les marées calculées, le cycle jour-nuit réel. Un débarquement se planifie sur l'annuaire des marées.",
+    titre: "Rôles non-combattants",
+    texte: "Organisez des EVASAN, chargez des munitions sur des avions de transport, et amarrez les sous-marins nucléaires pour qu'ils alimentent en électricité un port ou une île."
   },
   {
-    titre: "Vote des joueurs",
-    texte: "Frappe nucléaire, destruction d'un barrage : les actions irréversibles sont votées par les joueurs connectés.",
+    titre: "Un arsenal au complet",
+    texte: "CAESAR, Rafale, chars Leclerc, et même des armes nucléaires !"
   },
 ];
 
@@ -69,20 +60,17 @@ export const chaines = [
   },
   {
     titre: "Évacuation des corps",
-    texte: "Chaque zombie abattu laisse un corps. Au pied des murs, ils forment des rampes ; ailleurs, ils rendent malade.",
+    texte: "Chaque zombie abattu laisse un corps. Au pied des murs, ils forment des rampes ; ailleurs, ils rendent malade. Enterrez-les ou brûlez-les !",
   },
 ];
 
 export const boucle =
-  "Il faut brûler les corps, mais la fumée des incinérateurs attire les zombies. Plus ils " +
-  "tournent, plus il en vient. C'est pourtant ce combat qui libère la place pour remettre " +
-  "en marche les usines qui l'alimentent.";
+  "La fumée des incinérateurs attire les zombies. Plus ils brûlent, plus la horde grandit..."
 
 export const etat = {
   phase: "Conception",
   texte:
-    "Le jeu est en conception : l'essentiel du travail est dans la documentation et les " +
-    "prototypes techniques. Le code de la beta 1 est en cours d'écriture.",
+    "Le jeu est Open-Source. L'IA n'est pas utilisée pour les assets du jeu."
 };
 
 export const depots = [
