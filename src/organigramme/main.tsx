@@ -25,7 +25,8 @@ createRoot(racine).render(
       <p className="texte intro">
         L'armée qui part reprendre la métropole, en symboles OTAN, jusqu'à la brigade. Elle est issue de l'armée de
         2026, réorganisée en dix ans de planification. Tous les commandements siègent à Saint-Martin ; les brigades sont
-        stationnées à La Réunion et en Guyane. Cliquez sur une unité pour sa fiche ; l'adresse de la page pointe sur
+        stationnées à La Réunion et en Guyane, mais au début de la partie toute la force d'invasion est au large de la
+        Normandie. Cliquez sur une unité pour sa fiche ; l'adresse de la page pointe sur
         l'unité affichée.
       </p>
       <Organigramme />

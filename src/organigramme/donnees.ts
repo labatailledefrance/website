@@ -4,7 +4,8 @@
 // (régiments, escadres, bâtiments) sont listées dans la fiche de leur brigade.
 //
 // - Tous les commandements au-dessus de la brigade siègent à Saint-Martin (décor du scénario).
-// - Les brigades sont stationnées à La Réunion et en Guyane.
+// - Les brigades sont stationnées à La Réunion et en Guyane (temps de paix) ; au début de la partie,
+//   toute la force d'invasion est au large de la Normandie.
 // - Ce qui n'est pas sûr (arsenal réel) ou pas encore décidé va dans `aVerifier`.
 
 import { air, fs, mer, sousMarin, terre } from "./symboles";
@@ -161,7 +162,7 @@ const brigadeGarnison: Unite = {
   sidc: terre("CSGD", "brigade"),
   garnison: GUYANE,
   texte:
-    "Nouvelle brigade : tient les zones reprises et protège les colons débarqués. Infanterie de garde et génie de fortification, relevés sur place quand le front avance. Une seule brigade pour tout le territoire repris.",
+    "Nouvelle brigade : tient les zones reprises et en assure la sécurité, à la place de la gendarmerie et de la police ; protège les colons débarqués. Infanterie de garde et génie de fortification, relevés sur place quand le front avance. Une seule brigade pour tout le territoire repris.",
   points: ["Infanterie de garde, génie de fortification", "Régiments à définir"],
 };
 
@@ -269,7 +270,7 @@ const calt: Unite = {
       sidc: terre("STS", "brigade"),
       garnison: GUYANE,
       texte:
-        "Nouvelle brigade : remet en service les ports repris, décharge les navires et organise les transits entre la mer et la route.",
+        "Nouvelle brigade, seule capable de tenir un port et de le faire fonctionner : remet en service les ports repris, décharge les navires et organise les transits entre la mer et la route.",
       points: ["519e GTM — chargement et déchargement des navires", "Régiments de manutention portuaire à définir"],
     },
     {
@@ -280,7 +281,7 @@ const calt: Unite = {
       garnison: GUYANE,
       texte: "Génie d'appui général : travaux lourds, franchissement, voies ferrées, NRBC.",
       points: [
-        "5e RG — régiment de chemin de fer, recréé : remet en état et exploite les voies ferrées",
+        "5e RG — régiment de chemin de fer, recréé : seul à réparer les voies et à rendre les gares opérationnelles",
         "3e RG et 31e RG — génie d'appui, franchissement",
         "25e RGA — pistes et infrastructures aéronautiques",
         "2e RD — défense NRBC",
@@ -293,7 +294,7 @@ const calt: Unite = {
       sidc: terre("CEN", "brigade"),
       garnison: GUYANE,
       texte:
-        "Nouvelle brigade : enterre ou brûle les corps des zombies abattus, qui forment des rampes au pied des murs et rendent malade. Moyens du génie : engins de terrassement, incinérateurs. La fumée des incinérateurs attire les hordes.",
+        "Nouvelle brigade : enterre ou brûle les corps (zombies abattus et humains), qui forment des rampes au pied des murs et rendent malade. Moyens du génie : engins de terrassement, incinérateurs. La fumée des incinérateurs attire les hordes.",
       points: ["Régiments d'inhumation et d'incinération à définir"],
     },
     {
@@ -583,7 +584,7 @@ const gendarmerie: Unite = {
       nom: "Gendarmerie mobile",
       sigle: "GM",
       sidc: terre("ULM", "brigade"),
-      texte: "Escadrons engageables partout, y compris en métropole.",
+      texte: "Escadrons engageables partout, y compris en métropole : points de contrôle et encadrement des civils. La sécurité des zones reprises revient à la brigade de garnison.",
     },
   ],
 };
