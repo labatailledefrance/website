@@ -32,6 +32,7 @@ export function App() {
               {s.titre}
             </a>
           ))}
+          <a href="/organigramme/">Organigramme</a>
         </nav>
       </header>
 
