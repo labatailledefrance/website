@@ -19,6 +19,13 @@ npm run build    # vérification des types + build dans dist/
 
 Les textes sont dans `src/contenu.ts`, tirés de la documentation ; la carte en pixels dans `src/Carte.tsx`.
 
+## Organigramme
+
+Page `/organigramme/` (`organigramme/index.html`, code dans `src/organigramme/`) : les forces armées de la 6e République en 2030, en symboles OTAN (APP-6) : l'armée de 2026 réorganisée selon les décisions de G-06 (documentation, `OPEN-PROBLEMS.md`) ; tous les commandements siègent à Saint-Martin, les brigades à La Réunion et en Guyane. L'arbre s'arrête à la brigade : régiments, escadres et bâtiments sont listés dans la fiche de leur brigade. Une fiche par formation, adressable par ancre (`/organigramme/#11bp`).
+
+- Données dans `src/organigramme/donnees.ts` : une `Unite` par formation (identifiant unique, nom, sigle, code SIDC, garnison, texte, points, `aVerifier`, enfants). Ce qui n'est pas sûr va dans `aVerifier`, affiché sur la fiche.
+- Symboles dessinés par [milsymbol](https://github.com/spatialillusions/milsymbol) (MIT) à partir des codes SIDC lettres de MIL-STD-2525C ; aides `terre`, `fs`, `mer`, `sousMarin`, `air` dans `src/organigramme/symboles.ts`. La liste des codes : `node_modules/milsymbol/src/lettersidc/sidc/`.
+
 ## Publication
 
 Le workflow `ci` (build, sécurité, CodeQL, DCO, communs à l'organisation) construit le site à chaque PR et le publie sur GitHub Pages à chaque fusion dans `main`. Actions épinglées par SHA.
