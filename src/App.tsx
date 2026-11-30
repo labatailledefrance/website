@@ -66,6 +66,11 @@ export function App() {
 
         <section id="jeu">
           <h2>Le jeu</h2>
+          <p>
+            La Bataille de France est un jeu exclusivement disponible sur navigateur.<br/>
+            Les joueurs ont tous le contrôle de l'ensemble des forces armées françaises. <br/>
+            Tout est en temps réel. La guerre durera sûrement plusieurs mois!
+          </p>
           <ul className="cartes">
             {caracteristiques.map((c) => (
               <li key={c.titre} className="cadre">

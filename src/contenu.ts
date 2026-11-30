@@ -6,7 +6,7 @@ export const DOCUMENTATION = `${ORGANISATION}/documentation`;
 export const accroche = {
   titre: "LA BATAILLE DE FRANCE",
   date: "2030",
-  slogan: "10 ans depuis la débacle... l'heure de reconquérir la métropole est venue !",
+  slogan: "10 ans depuis la débacle face aux zombies... l'heure de reconquérir la métropole est venue !",
   resume:
     "MMORTS Open Source à l'échelle 1:1, en temps réel, et dans le navigateur.",
 };
