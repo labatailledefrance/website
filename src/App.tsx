@@ -44,8 +44,8 @@ export function App() {
             <p className="slogan">{accroche.slogan}</p>
             <p>{accroche.resume}</p>
             <div className="actions">
-              <span className="bouton desactive" aria-disabled="true" title="La beta 1 n'est pas encore en ligne">
-                Jouer — bientôt
+              <span className="bouton desactive" aria-disabled="true" title="La beta 1 n'est pas encore publiée">
+                Télécharger pour Linux — bientôt
               </span>
               <a className="bouton" href={ORGANISATION}>
                 Code source
@@ -67,7 +67,7 @@ export function App() {
         <section id="jeu">
           <h2>Le jeu</h2>
           <p>
-            La Bataille de France est un jeu exclusivement disponible sur navigateur.<br/>
+            La Bataille de France est une application native pour Linux, gratuite et open source.<br/>
             Les joueurs ont tous le contrôle de l'ensemble des forces armées françaises. <br/>
             Tout est en temps réel. La guerre durera sûrement plusieurs mois!
           </p>

@@ -8,7 +8,7 @@ export const accroche = {
   date: "2030",
   slogan: "10 ans depuis la débacle face aux zombies... l'heure de reconquérir la métropole est venue !",
   resume:
-    "MMORTS Open Source à l'échelle 1:1, en temps réel, et dans le navigateur.",
+    "MMORTS Open Source à l'échelle 1:1, en temps réel, sur Linux.",
 };
 
 export const scenario = [
@@ -33,7 +33,7 @@ export const caracteristiques = [
   },
   {
     titre: "MMO RTS",
-    texte: "Un serveur unique, dans le navigateur, sans avoir à créer de compte. Tout le monde participe à la même guerre!"
+    texte: "Un serveur unique, sans avoir à créer de compte. Tout le monde participe à la même guerre!"
   },
   {
     titre: "Rôles non-combattants",
@@ -80,7 +80,7 @@ export const depots = [
   { nom: "documentation", role: "Conception du jeu : scénario, unités, systèmes, problèmes ouverts" },
   { nom: "prototypes", role: "Prototypes techniques jetables" },
   { nom: "beta1-server", role: "Serveur de simulation (Bevy sans rendu)" },
-  { nom: "beta1-client", role: "Client navigateur (Bevy, WebAssembly, WebGPU)" },
+  { nom: "beta1-client", role: "Client natif Linux (Bevy, Vulkan)" },
   { nom: "beta1-common", role: "Code partagé : géographie, tiles, protocole" },
   { nom: "beta1-datachain", role: "Chaîne de données : IGN et INSEE vers tiles" },
 ];
