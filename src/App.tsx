@@ -1,5 +1,6 @@
 import { Carte } from "./Carte";
 import {
+  CLIENT,
   DOCUMENTATION,
   ORGANISATION,
   accroche,
@@ -44,13 +45,17 @@ export function App() {
             <p className="slogan">{accroche.slogan}</p>
             <p>{accroche.resume}</p>
             <div className="actions">
-              <span className="bouton desactive" aria-disabled="true" title="La beta 1 n'est pas encore publiée">
-                Télécharger pour Linux — bientôt
-              </span>
+              <a className="bouton" href={`${CLIENT}/releases/latest`}>
+                Télécharger pour Linux
+              </a>
               <a className="bouton" href={ORGANISATION}>
                 Code source
               </a>
             </div>
+            <p className="note">
+              Linux x86_64, pilote Vulkan. Archive signée et attestée :{" "}
+              <a href={`${CLIENT}#installer`}>la vérifier avant de lancer</a>.
+            </p>
           </div>
           <Carte />
         </section>
