@@ -2,6 +2,8 @@
 
 export const ORGANISATION = "https://github.com/labatailledefrance";
 export const DOCUMENTATION = `${ORGANISATION}/documentation`;
+// Dernière release du client natif (F-04) : archive signée et attestée par la CI.
+export const CLIENT = `${ORGANISATION}/beta1-client`;
 
 export const accroche = {
   titre: "LA BATAILLE DE FRANCE",

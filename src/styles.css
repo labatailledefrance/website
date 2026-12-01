@@ -169,12 +169,10 @@ h1 {
     var(--px) 0 0 0 var(--alerte),
     var(--px) calc(2 * var(--px)) 0 0 var(--kaki);
 }
-.bouton.desactive {
+.note {
+  margin-top: 0.8rem;
+  font-size: 0.9em;
   color: var(--texte-doux);
-  background: var(--fond-cadre);
-  box-shadow:
-    0 0 0 var(--px) var(--trait);
-  cursor: not-allowed;
 }
 
 /* Carte */
