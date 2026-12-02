@@ -59,7 +59,7 @@ export function Carte() {
         viewBox={`-1 -1 ${largeur + 2} ${hauteur + 2}`}
         shapeRendering="crispEdges"
         role="img"
-        aria-label="Carte de la France zombifiée : débarquement en Normandie, objectif Brest"
+        aria-label="Carte de la métropole, entièrement zombifiée : débarquement en Normandie, objectif Brest, colons au large de la Bretagne"
       >
         {GRILLE.flatMap((ligne, y) =>
           [...ligne].map((c, x) =>
@@ -74,7 +74,7 @@ export function Carte() {
           </rect>
         ))}
       </svg>
-      <figcaption>
+      <figcaption aria-hidden="true">
         <span className="legende zone">Zone zombifiée</span>
         <span className="legende debarquement">Débarquement</span>
         <span className="legende objectif">Brest</span>

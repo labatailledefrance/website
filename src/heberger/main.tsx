@@ -49,7 +49,9 @@ monter(
       </pre>
       <p className="texte note">
         Les digests des images, leur vérification par cosign et les options du chart (mods, zones, limites) sont dans
-        le <a href={`${HELM}#installer`}>README de <code>beta1-helm</code></a>.
+        le <a href={`${HELM}#installer`}>README de <code>beta1-helm</code>
+          <span className="lecteur"> (GitHub)</span>
+        </a>.
       </p>
     </section>
   </>,

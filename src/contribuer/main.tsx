@@ -21,8 +21,12 @@ monter(
       </ul>
       <p className="texte appel">
         {artistes.conditions} La liste de ce qui manque est dans la{" "}
-        <a href={`${DOCUMENTATION}/blob/main/game-elements/assets/ASSETS.md`}>liste des assets</a> ; pour proposer votre
-        aide, <a href={`${DOCUMENTATION}/issues/new/choose`}>ouvrez une issue</a>.
+        <a href={`${DOCUMENTATION}/blob/main/game-elements/assets/ASSETS.md`}>
+          liste des assets<span className="lecteur"> (GitHub)</span>
+        </a> ; pour proposer votre
+        aide, <a href={`${DOCUMENTATION}/issues/new/choose`}>
+          ouvrez une issue<span className="lecteur"> sur GitHub</span>
+        </a>.
       </p>
     </section>
 
@@ -38,9 +42,12 @@ monter(
     <section id="code">
       <h2>Le code</h2>
       <p className="texte">
-        Tout est sur GitHub, à commencer par la <a href={DOCUMENTATION}>documentation de conception</a>. Les
+        Tout est sur GitHub, à commencer par la <a href={DOCUMENTATION}>
+          documentation de conception<span className="lecteur"> (GitHub)</span>
+        </a>. Les
         contributions passent par des pull requests, signées selon le{" "}
-        <a href={`${ORGANISATION}/.github/blob/main/CONTRIBUTING.md`}>guide de contribution</a>.
+        <a href={`${ORGANISATION}/.github/blob/main/CONTRIBUTING.md`}>guide de contribution<span className="lecteur"> (GitHub)</span>
+        </a>.
       </p>
       <table className="depots">
         <tbody>

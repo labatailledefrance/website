@@ -11,6 +11,9 @@
   --zombie-1: #8f1f1f;
   --zombie-2: #6e1818;
   --alerte: #f0b429;
+  /* Couleurs de texte vérifiées à 4,5:1 au moins sur --fond et --fond-cadre (WCAG AA). */
+  --lien: #7391ff;
+  --zombie-texte: #ef5350;
   --code-fond: #1f2a36;
   --code-texte: #c9c48f;
   --px: 4px; /* taille d'un « pixel » des bordures */
@@ -42,11 +45,44 @@ body {
 }
 
 a {
-  color: var(--humain);
+  color: var(--lien);
   text-underline-offset: 3px;
 }
 a:hover {
   color: var(--texte);
+}
+
+/* Clavier : un contour net sur tout ce qui prend le focus, au-dessus des bords en escalier. */
+:focus-visible {
+  outline: 3px solid var(--alerte);
+  outline-offset: 6px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Lien d'évitement : invisible jusqu'à ce qu'il prenne le focus. */
+.evitement {
+  position: absolute;
+  left: 16px;
+  top: -10rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  color: var(--fond);
+  background: var(--alerte);
+}
+.evitement:focus {
+  top: 0.5rem;
+}
+
+/* Lu par les lecteurs d'écran seulement. */
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 h1,
@@ -171,7 +207,7 @@ section {
   }
 }
 .surtitre {
-  color: var(--zombie);
+  color: var(--zombie-texte);
   text-transform: uppercase;
   letter-spacing: 0.2em;
 }
@@ -218,16 +254,12 @@ h1 {
 .bouton.petit {
   padding: 0.1rem 0.8rem;
 }
-.bouton[aria-disabled="true"],
-.bouton[aria-disabled="true"]:hover {
+.bouton:disabled,
+.bouton:disabled:hover {
   cursor: not-allowed;
   color: var(--texte-doux);
-  background: var(--trait);
-  box-shadow:
-    0 calc(-1 * var(--px)) 0 0 var(--trait),
-    0 var(--px) 0 0 var(--trait),
-    calc(-1 * var(--px)) 0 0 0 var(--trait),
-    var(--px) 0 0 0 var(--trait);
+  background: transparent;
+  box-shadow: 0 0 0 2px var(--trait);
 }
 .note {
   margin-top: 0.8rem;
@@ -470,6 +502,35 @@ footer {
 .icone {
   width: 1.3em;
   height: 1.3em;
+}
+
+/* Contraste renforcé demandé par le système : texte secondaire et bordures plus marqués. */
+@media (prefers-contrast: more) {
+  :root {
+    --texte-doux: var(--texte);
+    --trait: #8a9aab;
+    --code-texte: var(--texte);
+  }
+}
+
+/* Couleurs forcées (contraste élevé de Windows) : les box-shadow disparaissent, on rend
+   leurs bordures avec les couleurs du système. */
+@media (forced-colors: active) {
+  .bouton,
+  .cadre,
+  .numero,
+  .etiquette,
+  code {
+    border: 2px solid CanvasText;
+  }
+  .bouton:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  /* La carte garde ses couleurs : ce sont des données, pas de la décoration. */
+  .carte svg {
+    forced-color-adjust: none;
+  }
 }
 
 /* Téléphone */
