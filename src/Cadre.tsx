@@ -9,10 +9,13 @@ import "./styles.css";
 function Bandeau({ page }: { page: IdPage }) {
   return (
     <header className="bandeau">
+      <a className="evitement" href="#contenu">
+        Aller au contenu
+      </a>
       <a className="marque" href="/">
         LBDF
       </a>
-      <nav>
+      <nav aria-label="Pages du site">
         {PAGES.map((p) => (
           <a key={p.id} href={p.href} aria-current={p.id === page ? "page" : undefined}>
             {p.titre}
@@ -30,7 +33,7 @@ function Bandeau({ page }: { page: IdPage }) {
 function PiedDePage() {
   return (
     <footer>
-      <ul className="plateformes">
+      <ul className="plateformes" aria-label="Le projet ailleurs">
         {plateformes.map((p) => (
           <li key={p.nom}>
             <a href={p.url}>
@@ -55,7 +58,7 @@ export function monter(page: IdPage, contenu: ReactNode, classe?: string) {
   createRoot(racine).render(
     <StrictMode>
       <Bandeau page={page} />
-      <main id="haut" className={classe}>
+      <main id="contenu" tabIndex={-1} className={classe}>
         {contenu}
       </main>
       <PiedDePage />

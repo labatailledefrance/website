@@ -15,12 +15,12 @@ monter(
           <p>{t.detail}</p>
           {t.url ? (
             <a className="bouton" href={t.url}>
-              Télécharger
+              Télécharger<span className="lecteur"> pour {t.systeme}, sur GitHub</span>
             </a>
           ) : (
-            <span className="bouton" aria-disabled="true">
-              Bientôt
-            </span>
+            <button type="button" className="bouton" disabled>
+              Bientôt<span className="lecteur"> : {t.systeme} pas encore disponible</span>
+            </button>
           )}
         </li>
       ))}
