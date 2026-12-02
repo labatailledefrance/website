@@ -1,16 +1,33 @@
+import type { NomIcone } from "./Icone";
+
 // Textes du site, tirés de documentation/README.md. Les modifier ici, pas dans les composants.
 
 export const ORGANISATION = "https://github.com/labatailledefrance";
 export const DOCUMENTATION = `${ORGANISATION}/documentation`;
 // Dernière release du client natif (F-04) : archive signée et attestée par la CI.
 export const CLIENT = `${ORGANISATION}/beta1-client`;
+export const HELM = `${ORGANISATION}/beta1-helm`;
+
+// Pages du site, dans l'ordre du bandeau (« Jouer » est un bouton à part).
+export type IdPage = "accueil" | "organigramme" | "contribuer" | "heberger" | "jouer";
+export const PAGES: { id: IdPage; href: string; titre: string }[] = [
+  { id: "accueil", href: "/", titre: "Le jeu" },
+  { id: "organigramme", href: "/organigramme/", titre: "Organigramme" },
+  { id: "contribuer", href: "/contribuer/", titre: "Contribuer" },
+  { id: "heberger", href: "/heberger/", titre: "Héberger un serveur" },
+];
+
+// Barre du bas : une ligne par plateforme tierce (icône dans Icone.tsx).
+export const plateformes: { nom: string; url: string; icone: NomIcone }[] = [
+  { nom: "GitHub", url: ORGANISATION, icone: "github" },
+];
 
 export const accroche = {
   titre: "LA BATAILLE DE FRANCE",
   date: "2030",
-  slogan: "10 ans depuis la débacle face aux zombies... l'heure de reconquérir la métropole est venue !",
+  slogan: "10 ans depuis la débacle face aux zombies... l'heure de reconquérir la métropole est venue\u00a0!",
   resume:
-    "MMORTS Open Source à l'échelle 1:1, en temps réel, sur Linux.",
+    "MMORTS échelle 1:1 en temps réel",
 };
 
 export const scenario = [
@@ -85,6 +102,8 @@ export const depots = [
   { nom: "beta1-client", role: "Client natif Linux (Bevy, Vulkan)" },
   { nom: "beta1-common", role: "Code partagé : géographie, tiles, protocole" },
   { nom: "beta1-datachain", role: "Chaîne de données : IGN et INSEE vers tiles" },
+  { nom: "beta1-assets", role: "Assets tiers : manifeste, téléchargement, conversion" },
+  { nom: "beta1-helm", role: "Chart Helm pour héberger un serveur" },
 ];
 
 export const licences = [
@@ -92,3 +111,69 @@ export const licences = [
   { objet: "Documentation", licence: "CC-BY-SA-4.0" },
   { objet: "Contributions", licence: "DCO" },
 ];
+
+// Page Jouer : une plateforme par carte ; sans `url`, elle est grisée.
+export const telechargements: { systeme: string; detail: string; url?: string }[] = [
+  { systeme: "Linux", detail: "x86_64, pilote Vulkan", url: `${CLIENT}/releases/latest` },
+  { systeme: "Windows", detail: "Pas encore disponible" },
+  { systeme: "macOS", detail: "Pas encore disponible" },
+];
+
+// Page Contribuer : l'appel aux artistes vient en premier.
+export const artistes = {
+  titre: "On recherche des artistes 3D et 2D",
+  paragraphes: [
+    "Le code avance, mais le jeu manque d'images. Nous cherchons des artistes 3D et 2D pour lui donner son visage.",
+    "La direction artistique est celle d'un jeu de gestion vu de haut : des modèles détaillés aux textures peintes, jamais de formes à facettes, et des effets (feu, fumée, explosions) en planches animées.",
+  ],
+  besoins: [
+    { titre: "Modèles 3D", texte: "Véhicules et matériels de l'armée française, soldats, zombies, constructions, monuments." },
+    { titre: "Animations", texte: "Soldats et zombies : marche, course, tir, chute, travaux." },
+    { titre: "Effets", texte: "Flammes, fumée, explosions, braises, en planches animées." },
+    { titre: "2D", texte: "Icônes, symboles militaires, interface, illustrations du site." },
+  ],
+  conditions:
+    "Les assets du projet sont publiés sous CC-BY-SA-4.0, et chaque auteur est crédité. Aucun modèle généré par IA.",
+};
+
+// Dans les textes, `…` marque un nom technique (serveur, Job, chemin), affiché en police mono.
+// Page Héberger : l'architecture, dans l'ordre où une requête la traverse.
+export const architecture = [
+  {
+    titre: "Client natif",
+    texte:
+      "Affiche le monde et envoie les ordres du joueur. Il ne simule rien : tout ce qu'il montre vient du serveur.",
+  },
+  {
+    titre: "Serveur de jeu",
+    texte:
+      "Simulation Bevy sans rendu, 20 ticks par seconde, qui fait autorité. Les clients s'y connectent en WebSocket (`/ws`). Un instantané du monde toutes les 5 minutes.",
+  },
+  {
+    titre: "Serveur de données",
+    texte:
+      "`nginx` sert les tiles et les assets (`/tiles/`, `/assets/`), immuables : le client les garde en cache pour toujours.",
+  },
+  {
+    titre: "Jobs de données",
+    texte:
+      "`datachain` fabrique les tiles depuis les données de l'IGN et de l'INSEE ; `assets` télécharge et convertit les modèles ; le CronJob `meteo` lit chaque heure la météo réelle de Météo-France. Rien n'est refait si le résultat existe déjà.",
+  },
+];
+
+export const prerequis = [
+  "Un cluster Kubernetes avec une classe de stockage `local-path`.",
+  "Un nom d'hôte public qui pointe vers le cluster.",
+  "Pour la France entière : environ 16 Go de mémoire pour le serveur et 700 Go de disque pour les sources. Un département suffit pour essayer.",
+];
+
+// Commandes affichées telles quelles : installer le chart, suivre le démarrage, jouer sur son serveur.
+export const commandes = `helm upgrade --install game oci://ghcr.io/labatailledefrance/charts/game --version 0.7.0 \\
+  -n labatailledefrance --create-namespace \\
+  --set host=jeu.example.org --set 'datachain.zones={D029,FRANCE}' \\
+  --set server.image.digest=sha256:… --set donnees.image.digest=sha256:… \\
+  --set datachain.image.digest=sha256:… --set assets.image.digest=sha256:…
+
+kubectl -n labatailledefrance get pods -w   # le jeu ouvre une fois les tiles produites
+
+LBDF_SERVEUR=https://jeu.example.org ./labatailledefrance/labatailledefrance`;

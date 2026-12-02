@@ -8,9 +8,6 @@
 .intro {
   color: var(--texte-doux);
 }
-.bandeau nav a[aria-current="page"] {
-  color: var(--alerte);
-}
 
 .organigramme {
   display: grid;

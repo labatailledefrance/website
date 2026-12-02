@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // Domaine propre (labatailledefrance.fr) : le site est servi à la racine.
-// Deux pages : l'accueil et l'organigramme (servi sous /organigramme/).
+// Une page par dossier : l'accueil, puis /organigramme/, /jouer/, /contribuer/, /heberger/.
 // Chemins relatifs au dossier du projet, d'où se lance le build.
 export default defineConfig({
   plugins: [react()],
@@ -15,6 +15,9 @@ export default defineConfig({
       input: {
         accueil: "index.html",
         organigramme: "organigramme/index.html",
+        jouer: "jouer/index.html",
+        contribuer: "contribuer/index.html",
+        heberger: "heberger/index.html",
       },
     },
   },

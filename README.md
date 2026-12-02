@@ -5,7 +5,7 @@ Site vitrine du jeu, publié sur GitHub Pages à la racine du domaine `labataill
 ## Pile
 
 - Vite + React + TypeScript, rendu en statique : `npm run build` produit `dist/`, à servir tel quel.
-- Polices pixel : [VT323](https://fonts.google.com/specimen/VT323) pour le texte, [Jersey 10](https://fonts.google.com/specimen/Jersey+10) pour les titres (OFL-1.1), chargées depuis Google Fonts, pas hébergées par le projet (choix assumé : Google voit l'adresse IP des visiteurs).
+- Polices : celles du système pour le texte ; [Jersey 10](https://fonts.google.com/specimen/Jersey+10), pixel, pour les titres (OFL-1.1), chargée depuis Google Fonts, pas hébergée par le projet (choix assumé : Google voit l'adresse IP des visiteurs).
 - Code sous AGPL-3.0-or-later (`LICENSE`).
 - Dépendances en versions exactes (`.npmrc` : `save-exact`), scripts d'installation désactivés (`ignore-scripts`).
 
@@ -18,6 +18,20 @@ npm run build    # vérification des types + build dans dist/
 ```
 
 Les textes sont dans `src/contenu.ts`, tirés de la documentation ; la carte en pixels dans `src/Carte.tsx`.
+
+## Pages
+
+Une page par dossier, chacune avec son `index.html` (entrées listées dans `vite.config.ts`) et son code dans `src/<page>/main.tsx` :
+
+| Page | Contenu |
+|---|---|
+| `/` | Accueil : accroche, scénario, le jeu, logistique (`src/App.tsx`) |
+| `/jouer/` | Téléchargements par système, grisés tant qu'ils n'existent pas (`telechargements`) |
+| `/contribuer/` | Appel aux artistes 3D et 2D, le projet et l'IA, dépôts et licences |
+| `/heberger/` | Architecture du jeu et installation du chart `game` |
+| `/organigramme/` | Voir plus bas |
+
+`src/Cadre.tsx` monte chaque page avec le bandeau (`PAGES`) et la barre du bas, qui liste les plateformes tierces (`plateformes` ; icône SVG en ligne dans `src/Icone.tsx`). Ajouter une plateforme : une ligne dans `plateformes`, son tracé dans `ICONES`.
 
 ## Organigramme
 
