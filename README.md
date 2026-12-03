@@ -26,6 +26,7 @@ Une page par dossier, chacune avec son `index.html` (entrées listées dans `vit
 | Page | Contenu |
 |---|---|
 | `/` | Accueil : accroche, scénario, le jeu, logistique (`src/App.tsx`) |
+| `/arsenal/` | Une carte par unité, lieu, construction et ressource, dans l'ordre de la documentation ; textes dans `src/arsenal/donnees.ts` (champ `texte`, « À écrire » tant qu'il est vide), ancre tirée du nom (`/arsenal/#caesar`) |
 | `/jouer/` | Téléchargements par système, grisés tant qu'ils n'existent pas (`telechargements`) |
 | `/contribuer/` | Appel aux artistes 3D et 2D, le projet et l'IA, dépôts et licences |
 | `/heberger/` | Architecture du jeu et installation du chart `game` |
