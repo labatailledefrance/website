@@ -1,5 +1,6 @@
 import { monter } from "../Cadre";
-import { DOCUMENTATION, ORGANISATION, artistes, depots, licences, noticeIa } from "../contenu";
+import { DOCUMENTATION, EDITEUR, ORGANISATION, artistes, depots, editeur, licences, noticeIa } from "../contenu";
+import { Telechargements } from "../Telechargements";
 
 monter(
   "contribuer",
@@ -27,6 +28,26 @@ monter(
         aide, <a href={`${DOCUMENTATION}/issues/new/choose`}>
           ouvrez une issue<span className="lecteur"> sur GitHub</span>
         </a>.
+      </p>
+    </section>
+
+    <section id="editeur">
+      <h2>{editeur.titre}</h2>
+      <div className="texte">
+        {editeur.paragraphes.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+      <Telechargements liste={editeur.telechargements} quoi="l'éditeur de scénario" />
+      <p className="texte note">
+        Décompressez l'archive, puis, dans un terminal, lancez{" "}
+        <code>labatailledefrance-editeur/labatailledefrance-editeur mon-scenario.toml</code> : un fichier qui n'existe
+        pas encore part d'un scénario vide. La vérification de l'archive (signature, provenance) et le mode d'emploi
+        sont dans le{" "}
+        <a href={`${EDITEUR}#installer`}>
+          README<span className="lecteur"> de l'éditeur (GitHub)</span>
+        </a>
+        .
       </p>
     </section>
 

@@ -1,4 +1,5 @@
 import type { NomIcone } from "./Icone";
+import type { Telechargement } from "./Telechargements";
 
 // Textes du site, tirés de documentation/README.md. Les modifier ici, pas dans les composants.
 
@@ -6,6 +7,8 @@ export const ORGANISATION = "https://github.com/labatailledefrance";
 export const DOCUMENTATION = `${ORGANISATION}/documentation`;
 // Dernière release du client natif (F-04) : archive signée et attestée par la CI.
 export const CLIENT = `${ORGANISATION}/beta1-client`;
+// Dernière release de l'éditeur de scénario : archive signée et attestée, comme le client.
+export const EDITEUR = `${ORGANISATION}/beta1-editor`;
 export const HELM = `${ORGANISATION}/beta1-helm`;
 
 // Pages du site, dans l'ordre du bandeau (« Jouer » est un bouton à part).
@@ -105,6 +108,7 @@ export const depots = [
   { nom: "beta1-datachain", role: "Chaîne de données : IGN et INSEE vers tiles" },
   { nom: "beta1-assets", role: "Assets tiers : manifeste, téléchargement, conversion" },
   { nom: "beta1-helm", role: "Chart Helm pour héberger un serveur" },
+  { nom: "beta1-editor", role: "Éditeur de scénario : pose les objets sur la carte, écrit le scénario d'un mod" },
 ];
 
 export const licences = [
@@ -114,11 +118,26 @@ export const licences = [
 ];
 
 // Page Jouer : une plateforme par carte ; sans `url`, elle est grisée.
-export const telechargements: { systeme: string; detail: string; url?: string }[] = [
+export const telechargements: Telechargement[] = [
   { systeme: "Linux", detail: "x86_64, pilote Vulkan", url: `${CLIENT}/releases/latest` },
   { systeme: "Windows", detail: "Pas encore disponible" },
   { systeme: "macOS", detail: "Pas encore disponible" },
 ];
+
+// Page Contribuer : l'éditeur de scénario, après l'appel aux artistes.
+export const editeur = {
+  titre: "Éditeur de scénario",
+  paragraphes: [
+    "Posez des soldats, des véhicules, des aéronefs et des dépôts sur la vraie carte de France, en 3D, et l'éditeur écrit le fichier du scénario. C'est avec lui que s'écrit le scénario de la partie officielle, à commencer par la FOB Ouessant.",
+    "Il se connecte au serveur du jeu, qui lui donne tout ce qu'on peut poser, avec les modèles 3D. Le scénario reste un simple fichier texte (TOML), lisible et modifiable à la main : l'éditeur garde vos commentaires.",
+    "Première version : unités, aéronefs et dépôts. L'orientation des objets, les constructions déjà bâties et les monuments viendront ensuite.",
+  ],
+  telechargements: [
+    { systeme: "Linux", detail: "x86_64, pilote Vulkan", url: `${EDITEUR}/releases/latest` },
+    { systeme: "Windows", detail: "Pas encore disponible" },
+    { systeme: "macOS", detail: "Pas encore disponible" },
+  ] as Telechargement[],
+};
 
 // Page Contribuer : l'appel aux artistes vient en premier.
 export const artistes = {
