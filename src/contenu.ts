@@ -9,9 +9,10 @@ export const CLIENT = `${ORGANISATION}/beta1-client`;
 export const HELM = `${ORGANISATION}/beta1-helm`;
 
 // Pages du site, dans l'ordre du bandeau (« Jouer » est un bouton à part).
-export type IdPage = "accueil" | "organigramme" | "contribuer" | "heberger" | "jouer";
+export type IdPage = "accueil" | "arsenal" | "organigramme" | "contribuer" | "heberger" | "jouer";
 export const PAGES: { id: IdPage; href: string; titre: string }[] = [
   { id: "accueil", href: "/", titre: "Le jeu" },
+  { id: "arsenal", href: "/arsenal/", titre: "Arsenal" },
   { id: "organigramme", href: "/organigramme/", titre: "Organigramme" },
   { id: "contribuer", href: "/contribuer/", titre: "Contribuer" },
   { id: "heberger", href: "/heberger/", titre: "Héberger un serveur" },
