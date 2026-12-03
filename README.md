@@ -1,48 +1,54 @@
 # Site de La Bataille de France
 
-Site vitrine du jeu, publié sur GitHub Pages à la racine du domaine `labatailledefrance.fr` (fichier `public/CNAME`).
+Site vitrine de [La Bataille de France](https://labatailledefrance.fr), jeu open source de reconquête de la France face aux zombies. Il présente le jeu, son arsenal et l'organigramme des forces, propose le téléchargement du client et explique comment contribuer ou héberger un serveur. Site statique (Vite, React, TypeScript), publié sur GitHub Pages au domaine `labatailledefrance.fr`.
 
-## Pile
+## Structure
 
-- Vite + React + TypeScript, rendu en statique : `npm run build` produit `dist/`, à servir tel quel.
-- Polices : celles du système pour le texte ; [Jersey 10](https://fonts.google.com/specimen/Jersey+10), pixel, pour les titres (OFL-1.1), chargée depuis Google Fonts, pas hébergée par le projet (choix assumé : Google voit l'adresse IP des visiteurs).
-- Code sous AGPL-3.0-or-later (`LICENSE`).
-- Dépendances en versions exactes (`.npmrc` : `save-exact`), scripts d'installation désactivés (`ignore-scripts`).
-
-## Travailler
-
-```sh
-npm ci
-npm run dev      # http://localhost:5173
-npm run build    # vérification des types + build dans dist/
+```
+index.html                  entrée HTML de l'accueil
+arsenal/, organigramme/,
+jouer/, contribuer/,
+heberger/                   entrée HTML (index.html) de chaque autre page : /arsenal/, /organigramme/…
+src/
+  main.tsx, App.tsx         page d'accueil
+  Cadre.tsx                 mise en page commune : bandeau, contenu, barre du bas
+  contenu.ts                textes du site et liens (à modifier ici, pas dans les composants)
+  Carte.tsx                 carte de France en pixels de l'accueil
+  Icone.tsx, Texte.tsx      icônes SVG, mise en forme des textes
+  styles.css                styles communs
+  arsenal/                  une carte par unité, lieu, construction et ressource (textes dans donnees.ts)
+  organigramme/             forces armées en symboles OTAN, dessinés par milsymbol (données dans donnees.ts)
+  jouer/, contribuer/,
+  heberger/                 code des autres pages (main.tsx)
+public/                     fichiers copiés tels quels (CNAME, favicon)
+vite.config.ts              liste des pages à construire
+.npmrc                      versions exactes, scripts d'installation désactivés
+.github/workflows/ci.yml    build, audit, publication sur GitHub Pages
 ```
 
-Les textes sont dans `src/contenu.ts`, tirés de la documentation ; la carte en pixels dans `src/Carte.tsx`.
+## Utilisation
 
-## Pages
+Après `npm ci` :
 
-Une page par dossier, chacune avec son `index.html` (entrées listées dans `vite.config.ts`) et son code dans `src/<page>/main.tsx` :
-
-| Page | Contenu |
+| Commande | Rôle |
 |---|---|
-| `/` | Accueil : accroche, scénario, le jeu, logistique (`src/App.tsx`) |
-| `/arsenal/` | Une carte par unité, lieu, construction et ressource, dans l'ordre de la documentation ; textes dans `src/arsenal/donnees.ts` (champ `texte`, « À écrire » tant qu'il est vide), ancre tirée du nom (`/arsenal/#caesar`) |
-| `/jouer/` | Téléchargements par système, grisés tant qu'ils n'existent pas (`telechargements`) |
-| `/contribuer/` | Appel aux artistes 3D et 2D, le projet et l'IA, dépôts et licences |
-| `/heberger/` | Architecture du jeu et installation du chart `game` |
-| `/organigramme/` | Voir plus bas |
+| `npm run dev` | serveur de développement (Vite), sur http://localhost:5173 |
+| `npm run build` | vérification des types (`tsc --noEmit`), puis build du site statique dans `dist/` |
+| `npm run preview` | sert le contenu de `dist/` en local, pour vérifier le build |
 
-`src/Cadre.tsx` monte chaque page avec le bandeau (`PAGES`) et la barre du bas, qui liste les plateformes tierces (`plateformes` ; icône SVG en ligne dans `src/Icone.tsx`). Ajouter une plateforme : une ligne dans `plateformes`, son tracé dans `ICONES`.
+Ajouter une page : un dossier avec son `index.html`, son code dans `src/<page>/main.tsx`, une entrée dans `vite.config.ts` et, pour le bandeau, son identifiant dans `IdPage` et `PAGES` (`src/contenu.ts`).
 
-## Organigramme
+## Compilation
 
-Page `/organigramme/` (`organigramme/index.html`, code dans `src/organigramme/`) : les forces armées de la 6e République en 2030, en symboles OTAN (APP-6) : l'armée de 2026 réorganisée selon les décisions de G-06 (documentation, `OPEN-PROBLEMS.md`) ; tous les commandements siègent à Saint-Martin, les brigades à La Réunion et en Guyane. L'arbre s'arrête à la brigade : régiments, escadres et bâtiments sont listés dans la fiche de leur brigade. Une fiche par formation, adressable par ancre (`/organigramme/#11bp`).
+Prérequis : Node.js 22 (la version de la CI ; aucune n'est imposée ailleurs) et npm.
 
-- Données dans `src/organigramme/donnees.ts` : une `Unite` par formation (identifiant unique, nom, sigle, code SIDC, garnison, texte, points, `aVerifier`, enfants). Ce qui n'est pas sûr va dans `aVerifier`, affiché sur la fiche.
-- Symboles dessinés par [milsymbol](https://github.com/spatialillusions/milsymbol) (MIT) à partir des codes SIDC lettres de MIL-STD-2525C ; aides `terre`, `fs`, `mer`, `sousMarin`, `air` dans `src/organigramme/symboles.ts`. La liste des codes : `node_modules/milsymbol/src/lettersidc/sidc/`.
+```sh
+npm ci           # dépendances exactes de package-lock.json
+npm run build    # site statique dans dist/, à servir tel quel
+```
 
-## Publication
+La CI ([ci.yml](.github/workflows/ci.yml)) lance à chaque PR `npm ci`, `npm audit --audit-level=high` et `npm run build`, avec les vérifications communes à l'organisation (sécurité, CodeQL, DCO). Après fusion dans `main`, elle publie `dist/` sur GitHub Pages.
 
-Le workflow `ci` (build, sécurité, CodeQL, DCO, communs à l'organisation) construit le site à chaque PR et le publie sur GitHub Pages à chaque fusion dans `main`. Actions épinglées par SHA.
+## Licence
 
-DNS du domaine racine : enregistrements `A` vers 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (et `AAAA` vers 2606:50c0:8000::153 à 8003::153).
+[AGPL-3.0-or-later](LICENSE). Contribuer : [CONTRIBUTING.md](https://github.com/labatailledefrance/.github/blob/main/CONTRIBUTING.md).
