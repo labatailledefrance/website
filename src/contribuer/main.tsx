@@ -40,10 +40,10 @@ monter(
       </div>
       <Telechargements liste={editeur.telechargements} quoi="l'éditeur de scénario" />
       <p className="texte note">
-        Décompressez l'archive, puis, dans un terminal, lancez{" "}
-        <code>labatailledefrance-editeur/labatailledefrance-editeur mon-scenario.toml</code> : un fichier qui n'existe
-        pas encore part d'un scénario vide. La vérification de l'archive (signature, provenance) et le mode d'emploi
-        sont dans le{" "}
+        Au lancement, l'éditeur demande le scénario à ouvrir ; Annuler en commence un nouveau. En ligne de commande,
+        on peut aussi lui donner le fichier : <code>labatailledefrance-editeur mon-scenario.toml</code> (un fichier qui
+        n'existe pas encore part d'un scénario vide). La vérification de l'archive (signature, provenance) et le mode
+        d'emploi sont dans le{" "}
         <a href={`${EDITEUR}#installer`}>
           README<span className="lecteur"> de l'éditeur (GitHub)</span>
         </a>

@@ -1,5 +1,5 @@
 import { monter } from "../Cadre";
-import { telechargements } from "../contenu";
+import { CLIENT, telechargements } from "../contenu";
 import { Telechargements } from "../Telechargements";
 
 monter(
@@ -11,8 +11,12 @@ monter(
     </p>
     <Telechargements liste={telechargements} quoi="le jeu" />
     <p className="texte note">
-      Décompressez l'archive, puis lancez <code>labatailledefrance/labatailledefrance</code>. Une nouvelle version se
-      décompresse par-dessus l'ancienne et garde le cache.
+      Une nouvelle version se décompresse par-dessus l'ancienne et garde le cache ; sous macOS, elle remplace
+      l'application, le cache étant ailleurs. La vérification de l'archive (signature, provenance) est dans le{" "}
+      <a href={`${CLIENT}#jouer`}>
+        README<span className="lecteur"> du jeu (GitHub)</span>
+      </a>
+      .
     </p>
     <p className="texte note">
       Envie de placer vos propres troupes ? L'<a href="/contribuer/#editeur">éditeur de scénario</a> se télécharge
