@@ -5,7 +5,7 @@ import type { Telechargement } from "./Telechargements";
 
 export const ORGANISATION = "https://github.com/labatailledefrance";
 export const DOCUMENTATION = `${ORGANISATION}/documentation`;
-// Dernière release du client natif (F-04) : archive signée et attestée par la CI.
+// Dernière release du client natif (F-04) : une archive par système, signée et attestée par la CI.
 export const CLIENT = `${ORGANISATION}/beta1-client`;
 // Dernière release de l'éditeur de scénario : archive signée et attestée, comme le client.
 export const EDITEUR = `${ORGANISATION}/beta1-editor`;
@@ -103,7 +103,7 @@ export const depots = [
   { nom: "documentation", role: "Conception du jeu : scénario, unités, systèmes, problèmes ouverts" },
   { nom: "prototypes", role: "Prototypes techniques jetables" },
   { nom: "beta1-server", role: "Serveur de simulation (Bevy sans rendu)" },
-  { nom: "beta1-client", role: "Client natif Linux (Bevy, Vulkan)" },
+  { nom: "beta1-client", role: "Client natif Linux, Windows et macOS (Bevy)" },
   { nom: "beta1-common", role: "Code partagé : géographie, tiles, protocole" },
   { nom: "beta1-datachain", role: "Chaîne de données : IGN et INSEE vers tiles" },
   { nom: "beta1-assets", role: "Assets tiers : manifeste, téléchargement, conversion" },
@@ -117,26 +117,49 @@ export const licences = [
   { objet: "Contributions", licence: "DCO" },
 ];
 
-// Page Jouer : une plateforme par carte ; sans `url`, elle est grisée.
-export const telechargements: Telechargement[] = [
-  { systeme: "Linux", detail: "x86_64, pilote Vulkan", url: `${CLIENT}/releases/latest` },
-  { systeme: "Windows", detail: "Pas encore disponible" },
-  { systeme: "macOS", detail: "Pas encore disponible" },
-];
+// Une carte par système, pour le jeu et pour l'éditeur : même release (une archive par
+// système), même lancement. Le dossier de l'archive porte le nom de l'exécutable. Les
+// binaires n'ont pas de signature reconnue par Windows ni par macOS : la carte dit comment
+// passer l'avertissement du premier lancement.
+function systemes(depot: string, binaire: string, application: string): Telechargement[] {
+  const url = `${depot}/releases/latest`;
+  return [
+    {
+      systeme: "Linux",
+      detail: "x86_64, pilote Vulkan",
+      archive: "linux-x86_64.tar.gz",
+      lancer: `Décompressez l'archive, puis lancez \`${binaire}/${binaire}\`.`,
+      url,
+    },
+    {
+      systeme: "Windows",
+      detail: "Windows 10 ou 11, x86_64",
+      archive: "windows-x86_64.zip",
+      lancer: `Extrayez le zip, ouvrez le dossier \`${binaire}\` et lancez \`${binaire}.exe\`. Il n'a pas encore de signature reconnue par Windows : à « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».`,
+      url,
+    },
+    {
+      systeme: "macOS",
+      detail: "Puce Apple (M1 et suivants)",
+      archive: "macos-aarch64.zip",
+      lancer: `Décompressez le zip, puis ouvrez l'application « ${application} ». Elle n'est pas encore notarisée par Apple : au premier lancement, macOS refuse de l'ouvrir ; dans Réglages Système, Confidentialité et sécurité, cliquez sur « Ouvrir quand même », puis confirmez.`,
+      url,
+    },
+  ];
+}
+
+// Page Jouer.
+export const telechargements = systemes(CLIENT, "labatailledefrance", "La Bataille de France");
 
 // Page Contribuer : l'éditeur de scénario, après l'appel aux artistes.
 export const editeur = {
   titre: "Éditeur de scénario",
   paragraphes: [
-    "Posez des soldats, des véhicules, des aéronefs et des dépôts sur la vraie carte de France, en 3D, et l'éditeur écrit le fichier du scénario. C'est avec lui que s'écrit le scénario de la partie officielle, à commencer par la FOB Ouessant.",
+    "Posez des soldats, des véhicules, des aéronefs, des constructions et des dépôts sur la vraie carte de France, en 3D, et l'éditeur écrit le fichier du scénario. C'est avec lui que s'écrit le scénario de la partie officielle, à commencer par la FOB Ouessant.",
     "Il se connecte au serveur du jeu, qui lui donne tout ce qu'on peut poser, avec les modèles 3D. Le scénario reste un simple fichier texte (TOML), lisible et modifiable à la main : l'éditeur garde vos commentaires.",
-    "Première version : unités, aéronefs et dépôts. L'orientation des objets, les constructions déjà bâties et les monuments viendront ensuite.",
+    "On y oriente chaque objet, et les constructions s'accrochent les unes aux autres comme dans le jeu. Les monuments et les dégâts viendront ensuite.",
   ],
-  telechargements: [
-    { systeme: "Linux", detail: "x86_64, pilote Vulkan", url: `${EDITEUR}/releases/latest` },
-    { systeme: "Windows", detail: "Pas encore disponible" },
-    { systeme: "macOS", detail: "Pas encore disponible" },
-  ] as Telechargement[],
+  telechargements: systemes(EDITEUR, "labatailledefrance-editeur", "Éditeur de La Bataille de France"),
 };
 
 // Page Contribuer : l'appel aux artistes vient en premier.

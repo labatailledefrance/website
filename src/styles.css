@@ -438,6 +438,9 @@ blockquote {
 .systemes .grise h3 {
   color: var(--texte-doux);
 }
+.systemes .archive code {
+  white-space: nowrap;
+}
 /* Noms techniques (serveurs, Jobs, chemins, dépôts) : police mono sur un fond à part. */
 code {
   font-family: var(--police-code);
