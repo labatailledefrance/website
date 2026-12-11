@@ -34,6 +34,12 @@ export const accroche = {
     "MMORTS échelle 1:1 en temps réel",
 };
 
+// Vidéo de l'accueil, sur YouTube.
+export const video = {
+  id: "65mEfcWHKu8",
+  titre: "La Bataille de France : débarquement de Roscanvel",
+};
+
 export const scenario = [
     "En 2020, une épidémie de virus zombie se propage depuis Moscou. La France est dépassée dans son équipement et dans ses doctrines de combat.",
     "Seulement 7 millions de métropolitains arrivent à évacuer pour rejoindre l'outre-mer.",
