@@ -1,5 +1,5 @@
-import { Carte } from "./Carte";
 import { accroche, boucle, caracteristiques, chaines, scenario } from "./contenu";
+import { Video } from "./Video";
 
 export function App() {
   return (
@@ -16,7 +16,7 @@ export function App() {
             </a>
           </div>
         </div>
-        <Carte />
+        <Video />
         <a className="defiler" href="#scenario">
           En savoir plus
           <span aria-hidden="true">▼</span>

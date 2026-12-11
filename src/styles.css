@@ -8,7 +8,6 @@
   --kaki: #8a8a5c;
   --humain: #5c7cfa;
   --zombie: #c92a2a;
-  --zombie-1: #8f1f1f;
   --zombie-2: #6e1818;
   --alerte: #f0b429;
   /* Couleurs de texte vérifiées à 4,5:1 au moins sur --fond et --fond-cadre (WCAG AA). */
@@ -171,7 +170,7 @@ section {
   position: relative;
   padding-bottom: 5rem;
 }
-/* Invite à descendre : en bas de l'écran d'accueil, la flèche sautille par pas, comme les repères de la carte. */
+/* Invite à descendre : en bas de l'écran d'accueil, la flèche sautille par pas. */
 .defiler {
   position: absolute;
   left: 50%;
@@ -267,70 +266,16 @@ h1 {
   color: var(--texte-doux);
 }
 
-/* Carte */
-.carte {
+/* Vidéo de l'accueil */
+.video {
   margin: 0;
+  box-shadow: 0 0 0 var(--px) var(--trait);
 }
-.carte svg {
+.video iframe {
   display: block;
   width: 100%;
-  height: auto;
-}
-.terre.t0 {
-  fill: var(--zombie-1);
-}
-.terre.t1 {
-  fill: var(--zombie-2);
-}
-.terre.t2 {
-  fill: #7a1b1b;
-}
-.repere {
-  fill: var(--humain);
-  animation: clignote 1.2s steps(1) infinite;
-}
-.repere.objectif {
-  fill: var(--alerte);
-  animation-delay: 0.6s;
-}
-.repere.convoi {
-  fill: var(--texte);
-  animation: none;
-}
-@keyframes clignote {
-  50% {
-    opacity: 0.2;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .repere {
-    animation: none;
-  }
-}
-.carte figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.2rem;
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--texte-doux);
-}
-.legende::before {
-  content: "";
-  display: inline-block;
-  width: 0.7em;
-  height: 0.7em;
-  margin-right: 0.4em;
-  background: var(--humain);
-}
-.legende.zone::before {
-  background: var(--zombie-1);
-}
-.legende.objectif::before {
-  background: var(--alerte);
-}
-.legende.convoi::before {
-  background: var(--texte);
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 
 /* Cadres pixel */
@@ -529,10 +474,6 @@ footer {
   .bouton:disabled {
     color: GrayText;
     border-color: GrayText;
-  }
-  /* La carte garde ses couleurs : ce sont des données, pas de la décoration. */
-  .carte svg {
-    forced-color-adjust: none;
   }
 }
 

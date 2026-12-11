@@ -13,7 +13,7 @@ src/
   main.tsx, App.tsx         page d'accueil
   Cadre.tsx                 mise en page commune : bandeau, contenu, barre du bas
   contenu.ts                textes du site et liens (à modifier ici, pas dans les composants)
-  Carte.tsx                 carte de France en pixels de l'accueil
+  Video.tsx                 vidéo de l'accueil (YouTube, youtube-nocookie.com)
   Icone.tsx, Texte.tsx      icônes SVG, mise en forme des textes
   styles.css                styles communs
   arsenal/                  une carte par unité, lieu, construction et ressource (textes dans donnees.ts)
