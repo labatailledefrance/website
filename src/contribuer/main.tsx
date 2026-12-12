@@ -1,6 +1,6 @@
 import { monter } from "../Cadre";
-import { DOCUMENTATION, EDITEUR, ORGANISATION, artistes, depots, editeur, licences, noticeIa } from "../contenu";
-import { Telechargements } from "../Telechargements";
+import { CLIENT, DOCUMENTATION, ORGANISATION, artistes, depots, editeur, licences, noticeIa } from "../contenu";
+import { Texte } from "../Texte";
 
 monter(
   "contribuer",
@@ -35,17 +35,19 @@ monter(
       <h2>{editeur.titre}</h2>
       <div className="texte">
         {editeur.paragraphes.map((p) => (
-          <p key={p}>{p}</p>
+          <p key={p}>
+            <Texte texte={p} />
+          </p>
         ))}
       </div>
-      <Telechargements liste={editeur.telechargements} quoi="l'éditeur de scénario" />
       <p className="texte note">
-        Au lancement, l'éditeur demande le scénario à ouvrir ; Annuler en commence un nouveau. En ligne de commande,
-        on peut aussi lui donner le fichier : <code>labatailledefrance-editeur mon-scenario.toml</code> (un fichier qui
-        n'existe pas encore part d'un scénario vide). La vérification de l'archive (signature, provenance) et le mode
-        d'emploi sont dans le{" "}
-        <a href={`${EDITEUR}#installer`}>
-          README<span className="lecteur"> de l'éditeur (GitHub)</span>
+        Pour l'essayer, <a href="/jouer/">téléchargez le jeu</a>, puis choisissez «&nbsp;Éditeur de scénario&nbsp;» dans le menu
+        principal : après le choix du serveur, l'éditeur demande le scénario à ouvrir ; Annuler en commence un nouveau.
+        En ligne de commande, on peut aussi lui donner le fichier : <code>labatailledefrance --editeur
+        mon-scenario.toml</code> (un fichier qui n'existe pas encore part d'un scénario vide). Le mode d'emploi est
+        dans le{" "}
+        <a href={`${CLIENT}#éditeur-de-scénario`}>
+          README<span className="lecteur"> du jeu (GitHub)</span>
         </a>
         .
       </p>
