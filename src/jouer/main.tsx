@@ -7,7 +7,7 @@ monter(
   <section>
     <h2>Jouer maintenant</h2>
     <p className="texte">
-      Téléchargez le jeu pour votre système. Pas de compte à créer : lancez-le, vous rejoignez la partie en cours.
+      Téléchargez le jeu pour votre système. Pas de compte à créer : lancez-le, puis «&nbsp;Jouer&nbsp;» rejoint la partie en cours.
     </p>
     <Telechargements liste={telechargements} quoi="le jeu" />
     <p className="texte note">
@@ -19,8 +19,8 @@ monter(
       .
     </p>
     <p className="texte note">
-      Envie de placer vos propres troupes ? L'<a href="/contribuer/#editeur">éditeur de scénario</a> se télécharge
-      aussi.
+      Envie de placer vos propres troupes ? L'<a href="/contribuer/#editeur">éditeur de scénario</a> est dans le jeu,
+      au menu principal.
     </p>
   </section>,
 );

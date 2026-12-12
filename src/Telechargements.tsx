@@ -1,8 +1,8 @@
 import { Texte } from "./Texte";
 
-// Cartes de téléchargement, une par système : le jeu (page Jouer), l'éditeur de scénario
-// (page Contribuer). Le bouton mène à la dernière release sur GitHub, où la carte dit quelle
-// archive prendre et comment la lancer. Sans `url`, la carte est grisée.
+// Cartes de téléchargement du jeu (page Jouer), une par système. Le bouton mène à la dernière
+// release sur GitHub, où la carte dit quelle archive prendre et comment la lancer. Sans `url`,
+// la carte est grisée.
 
 export type Telechargement = {
   systeme: string;
