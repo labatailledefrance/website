@@ -1,4 +1,5 @@
-import { accroche, boucle, caracteristiques, chaines, scenario } from "./contenu";
+import { DISCORD, accroche, boucle, caracteristiques, chaines, scenario } from "./contenu";
+import { Icone } from "./Icone";
 import { Video } from "./Video";
 
 export function App() {
@@ -13,6 +14,10 @@ export function App() {
           <div className="actions">
             <a className="bouton" href="/jouer/">
               Jouer maintenant
+            </a>
+            <a className="bouton secondaire" href={DISCORD}>
+              <Icone nom="discord" />
+              Rejoindre le Discord
             </a>
           </div>
         </div>

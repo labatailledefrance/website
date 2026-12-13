@@ -253,6 +253,27 @@ h1 {
 .bouton.petit {
   padding: 0.1rem 0.8rem;
 }
+/* Bouton secondaire : contour seul, à côté du bouton principal. */
+.bouton.secondaire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--texte);
+  background: transparent;
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--texte),
+    0 var(--px) 0 0 var(--texte),
+    calc(-1 * var(--px)) 0 0 0 var(--texte),
+    var(--px) 0 0 0 var(--texte);
+}
+.bouton.secondaire:hover {
+  color: var(--alerte);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--alerte),
+    0 var(--px) 0 0 var(--alerte),
+    calc(-1 * var(--px)) 0 0 0 var(--alerte),
+    var(--px) 0 0 0 var(--alerte);
+}
 .bouton:disabled,
 .bouton:disabled:hover {
   cursor: not-allowed;
