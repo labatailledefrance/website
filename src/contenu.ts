@@ -8,6 +8,8 @@ export const DOCUMENTATION = `${ORGANISATION}/documentation`;
 // Dernière release du client natif (F-04) : une archive par système, signée et attestée par la CI.
 export const CLIENT = `${ORGANISATION}/beta1-client`;
 export const HELM = `${ORGANISATION}/beta1-helm`;
+// Invitation permanente au serveur Discord de la communauté.
+export const DISCORD = "https://discord.gg/Zv2uUnNeEB";
 
 // Pages du site, dans l'ordre du bandeau (« Jouer » est un bouton à part).
 export type IdPage = "accueil" | "arsenal" | "organigramme" | "contribuer" | "heberger" | "jouer";
@@ -21,6 +23,7 @@ export const PAGES: { id: IdPage; href: string; titre: string }[] = [
 
 // Barre du bas : une ligne par plateforme tierce (icône dans Icone.tsx).
 export const plateformes: { nom: string; url: string; icone: NomIcone }[] = [
+  { nom: "Discord", url: DISCORD, icone: "discord" },
   { nom: "GitHub", url: ORGANISATION, icone: "github" },
 ];
 

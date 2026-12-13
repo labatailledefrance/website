@@ -1,5 +1,5 @@
 import { monter } from "../Cadre";
-import { CLIENT, DOCUMENTATION, ORGANISATION, artistes, depots, editeur, licences, noticeIa } from "../contenu";
+import { CLIENT, DISCORD, DOCUMENTATION, ORGANISATION, artistes, depots, editeur, licences, noticeIa } from "../contenu";
 import { Texte } from "../Texte";
 
 monter(
@@ -27,7 +27,8 @@ monter(
         </a> ; pour proposer votre
         aide, <a href={`${DOCUMENTATION}/issues/new/choose`}>
           ouvrez une issue<span className="lecteur"> sur GitHub</span>
-        </a>.
+        </a>{" "}
+        ou venez en parler sur le <a href={DISCORD}>Discord</a>.
       </p>
     </section>
 
