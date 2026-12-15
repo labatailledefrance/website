@@ -5,7 +5,7 @@
 //
 // - Tous les commandements au-dessus de la brigade siègent à Saint-Martin (décor du scénario).
 // - Les brigades sont stationnées à La Réunion et en Guyane (temps de paix) ; au début de la partie,
-//   toute la force d'invasion est au large de la Normandie.
+//   toute la force d'invasion est en mer d'Iroise, entre Brest et Ouessant.
 // - Ce qui n'est pas sûr (arsenal réel) ou pas encore décidé va dans `aVerifier`.
 
 import { air, fs, mer, sousMarin, terre } from "./symboles";
@@ -42,7 +42,7 @@ const divisionDebarquement: Unite = {
   sidc: terre("", "division", true),
   garnison: SAINT_MARTIN,
   texte:
-    "Ouvre la tête de pont : débarque en Normandie, reprend Brest et ses ports, tient la côte le temps que la division de reconquête débarque derrière elle. Héritière de la 3e division.",
+    "Ouvre la tête de pont : débarque depuis la mer d'Iroise, reprend Brest et ses ports, tient la côte le temps que la division de reconquête débarque derrière elle. Héritière de la 3e division.",
   enfants: [
     {
       id: "9bima",
@@ -84,7 +84,7 @@ const divisionDebarquement: Unite = {
       sigle: "6e BLB",
       sidc: terre("CAWL", "brigade"),
       garnison: GUYANE,
-      texte: "Brigade rapide sur roues : élargit la tête de pont et pousse vers Brest.",
+      texte: "Brigade rapide sur roues : élargit la tête de pont et ouvre la route de l'intérieur.",
       points: [
         "Jaguar, Griffon, VBCI",
         "1er REC — cavalerie blindée, Légion étrangère",
