@@ -163,7 +163,10 @@ const brigadeGarnison: Unite = {
   garnison: GUYANE,
   texte:
     "Nouvelle brigade : tient les zones reprises et en assure la sécurité, à la place de la gendarmerie et de la police ; protège les colons débarqués. Infanterie de garde et génie de fortification, relevés sur place quand le front avance. Une seule brigade pour tout le territoire repris.",
-  points: ["Infanterie de garde, génie de fortification", "Régiments à définir"],
+  points: [
+    "126e RI, et 110e RI et 51e RI recréés — infanterie de garde",
+    "71e RG, recréé — génie de fortification",
+  ],
 };
 
 const corpsReconquete: Unite = {
@@ -271,7 +274,7 @@ const calt: Unite = {
       garnison: GUYANE,
       texte:
         "Nouvelle brigade, seule capable de tenir un port et de le faire fonctionner : remet en service les ports repris, décharge les navires et organise les transits entre la mer et la route.",
-      points: ["519e GTM — chargement et déchargement des navires", "Régiments de manutention portuaire à définir"],
+      points: ["519e GTM, et 520e et 521e GTM créés — chargement et déchargement des navires"],
     },
     {
       id: "bgen",
@@ -295,7 +298,7 @@ const calt: Unite = {
       garnison: GUYANE,
       texte:
         "Nouvelle brigade : enterre ou brûle les corps (zombies abattus et humains), qui forment des rampes au pied des murs et rendent malade. Moyens du génie : engins de terrassement, incinérateurs. La fumée des incinérateurs attire les hordes.",
-      points: ["Régiments d'inhumation et d'incinération à définir"],
+      points: ["1er et 2e RII, créés — inhumation et incinération"],
     },
     {
       id: "blog",
