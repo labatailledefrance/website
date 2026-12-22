@@ -98,7 +98,7 @@ export const boucle =
   "La fumée des incinérateurs attire les zombies. Plus ils brûlent, plus la horde grandit..."
 
 export const noticeIa = {
-  etiquette: "Pas d'assets par IA.",
+  etiquette: "Des assets faits aussi avec l'IA.",
   paragraphes: [
     "L'intelligence artificielle a rendu le coût du reverse-engineering suffisamment faible pour que la distribution de propriété intellectuelle au format d'un exécutable ne soit plus une option réaliste.",
     "Le jeu vidéo doit être repensé : ce qui rend un jeu unique ne doit plus se trouver dans ses fichiers pour que ce dernier conserve son identité.",
@@ -181,7 +181,7 @@ export const artistes = {
     { titre: "2D", texte: "Icônes, symboles militaires, interface, illustrations du site." },
   ],
   conditions:
-    "Les assets du projet sont publiés sous CC-BY-SA-4.0, et chaque auteur est crédité. Aucun modèle généré par IA.",
+    "Les assets du projet sont publiés sous CC-BY-SA-4.0, et chaque auteur est crédité.",
 };
 
 // Dans les textes, `…` marque un nom technique (serveur, Job, chemin), affiché en police mono.
