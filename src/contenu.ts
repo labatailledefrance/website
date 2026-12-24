@@ -193,6 +193,11 @@ export const architecture = [
       "Affiche le monde et envoie les ordres du joueur. Il ne simule rien : tout ce qu'il montre vient du serveur.",
   },
   {
+    titre: "Traefik",
+    texte:
+      "L'ingress du monde : il chiffre (TLS), limite les requêtes et les connexions de chaque adresse, et renvoie vers ce site tout ce qui n'est pas le jeu.",
+  },
+  {
     titre: "Serveur de jeu",
     texte:
       "Simulation Bevy sans rendu, 20 ticks par seconde, qui fait autorité. Les clients s'y connectent en WebSocket (`/ws`). Un instantané du monde toutes les 5 minutes.",
@@ -210,18 +215,20 @@ export const architecture = [
 ];
 
 export const prerequis = [
-  "Un cluster Kubernetes avec une classe de stockage `local-path`.",
-  "Un nom d'hôte public qui pointe vers le cluster.",
+  "Un cluster Kubernetes qui applique les NetworkPolicies, avec une classe de stockage `local-path` (celle de k3s ; une autre se règle dans le chart).",
+  "Traefik, le seul ingress pris en charge, avec un résolveur de certificats ACME : par défaut `letsencrypt`, dans le namespace `traefik`.",
+  "Un nom d'hôte public qui pointe vers le cluster : le client n'accepte que HTTPS.",
   "Pour la France entière : environ 16 Go de mémoire pour le serveur et 700 Go de disque pour les sources. Un département suffit pour essayer.",
+  "Pour les marées : les constantes FES2022, à télécharger soi-même avec un compte AVISO+. Sans elles, `datachain.marees=false` laisse la mer à son niveau moyen.",
 ];
 
-// Commandes affichées telles quelles : installer le chart, suivre le démarrage, jouer sur son serveur.
-export const commandes = `helm upgrade --install game oci://ghcr.io/labatailledefrance/charts/game --version 0.7.0 \\
+// Commandes affichées telles quelles : installer le chart, suivre le démarrage. La version est celle
+// du chart publié (beta1-helm), à suivre ici.
+export const commandes = `helm upgrade --install game oci://ghcr.io/labatailledefrance/charts/game --version 0.15.1 \\
   -n labatailledefrance --create-namespace \\
-  --set host=jeu.example.org --set 'datachain.zones={D029,FRANCE}' \\
+  --set host=jeu.example.org --set 'datachain.zones={D029,FRANCE}' --set datachain.marees=false \\
   --set server.image.digest=sha256:… --set donnees.image.digest=sha256:… \\
-  --set datachain.image.digest=sha256:… --set assets.image.digest=sha256:…
+  --set datachain.image.digest=sha256:… --set assets.image.digest=sha256:… \\
+  --set filtrage.image.digest=sha256:…
 
-kubectl -n labatailledefrance get pods -w   # le jeu ouvre une fois les tiles produites
-
-LBDF_SERVEUR=https://jeu.example.org ./labatailledefrance/labatailledefrance`;
+kubectl -n labatailledefrance get pods -w   # le jeu ouvre une fois les tiles produites`;
