@@ -47,9 +47,12 @@ monter(
       <pre className="cadre commandes">
         <code>{commandes}</code>
       </pre>
+      <p className="texte">
+        Pour y jouer : dans le menu principal du jeu, « Serveur personnalisé », puis ajouter l'adresse du serveur.
+      </p>
       <p className="texte note">
-        Les digests des images, leur vérification par cosign et les options du chart (mods, zones, limites) sont dans
-        le <a href={`${HELM}#installer`}>README de <code>beta1-helm</code>
+        Les digests des images, leur vérification par cosign et les options du chart (mods, scénario, zones, joueurs au
+        plus, limites) sont dans le <a href={`${HELM}#installer`}>README de <code>beta1-helm</code>
           <span className="lecteur"> (GitHub)</span>
         </a>.
       </p>
