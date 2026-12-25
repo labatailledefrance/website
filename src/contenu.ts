@@ -224,7 +224,7 @@ export const prerequis = [
 
 // Commandes affichées telles quelles : installer le chart, suivre le démarrage. La version est celle
 // du chart publié (beta1-helm), à suivre ici.
-export const commandes = `helm upgrade --install game oci://ghcr.io/labatailledefrance/charts/game --version 0.15.1 \\
+export const commandes = `helm upgrade --install game oci://ghcr.io/labatailledefrance/charts/game --version 0.16.0 \\
   -n labatailledefrance --create-namespace \\
   --set host=jeu.example.org --set 'datachain.zones={D029,FRANCE}' --set datachain.marees=false \\
   --set server.image.digest=sha256:… --set donnees.image.digest=sha256:… \\
