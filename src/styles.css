@@ -318,6 +318,29 @@ h1 {
   gap: 1.6rem;
 }
 
+/* Chiffres de la partie en cours */
+.partie {
+  padding: var(--px);
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.6rem;
+}
+.partie dt {
+  color: var(--texte-doux);
+}
+.partie dd {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+.partie small {
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  color: var(--texte-doux);
+}
+
 .chaines {
   list-style: none;
   padding: var(--px);
