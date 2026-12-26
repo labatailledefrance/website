@@ -381,7 +381,7 @@ const armeeDeTerre: Unite = {
       sidc: terre("CI", "commandement", true),
       garnison: SAINT_MARTIN,
       texte:
-        "La Légion existe toujours : faute de recrutement à l'étranger, elle accepte toutes les origines (étrangers évacués avec les Français, Français, volontaires d'outre-mer). Ses régiments sont répartis dans les brigades (2e REP, 2e REI, 13e DBLE, 1er REC, 1er et 2e REG) et outre-mer (3e REI, DLEM).",
+        "La Légion existe toujours : faute de recrutement à l'étranger, elle accepte toutes les origines (étrangers évacués avec les Français, Français, volontaires d'outre-mer). Ses régiments sont répartis dans les brigades (2e REP, 2e REI, 13e DBLE, 1er REC, 1er et 2e REG) et outre-mer (3e REI, 5e RE).",
     },
     {
       id: "ccf",
@@ -677,7 +677,7 @@ const forcesSouverainete: Unite = {
       sidc: terre("", "brigade", true),
       garnison: "Saint-Denis (La Réunion)",
       texte: "La Réunion et Mayotte.",
-      points: ["2e RPIMa — infanterie parachutiste", "DLEM — détachement de Légion étrangère (Mayotte)"],
+      points: ["2e RPIMa — infanterie parachutiste", "5e RE — infanterie de Légion étrangère (Mayotte)"],
     },
   ],
 };
