@@ -13,6 +13,7 @@ src/
   main.tsx, App.tsx         page d'accueil
   Cadre.tsx                 mise en page commune : bandeau, contenu, barre du bas
   contenu.ts                textes du site et liens (à modifier ici, pas dans les composants)
+  Partie.tsx                chiffres de la partie en cours, lus sur le serveur officiel (`GET /etat`)
   Video.tsx                 vidéo de l'accueil (YouTube, youtube-nocookie.com)
   Icone.tsx, Texte.tsx      icônes SVG, mise en forme des textes
   styles.css                styles communs

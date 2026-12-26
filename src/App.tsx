@@ -1,5 +1,6 @@
 import { DISCORD, accroche, boucle, caracteristiques, chaines, scenario } from "./contenu";
 import { Icone } from "./Icone";
+import { Partie } from "./Partie";
 import { Video } from "./Video";
 
 export function App() {
@@ -27,6 +28,8 @@ export function App() {
           <span aria-hidden="true">▼</span>
         </a>
       </section>
+
+      <Partie />
 
       <section id="scenario">
         <h2>Scénario</h2>

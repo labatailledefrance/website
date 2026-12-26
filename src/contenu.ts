@@ -11,6 +11,9 @@ export const HELM = `${ORGANISATION}/beta1-helm`;
 // Invitation permanente au serveur Discord de la communauté.
 export const DISCORD = "https://discord.gg/Zv2uUnNeEB";
 
+// État de la partie officielle, publié par son serveur.
+export const ETAT = "https://srv.labatailledefrance.fr/etat";
+
 // Pages du site, dans l'ordre du bandeau (« Jouer » est un bouton à part).
 export type IdPage = "accueil" | "arsenal" | "organigramme" | "contribuer" | "heberger" | "jouer";
 export const PAGES: { id: IdPage; href: string; titre: string }[] = [
@@ -39,6 +42,17 @@ export const accroche = {
 export const video = {
   id: "65mEfcWHKu8",
   titre: "La Bataille de France : débarquement de Roscanvel",
+};
+
+// Chiffres de la partie en cours, sur l'accueil (Partie.tsx).
+export const partie = {
+  titre: "La partie en cours",
+  jour: "Jour de guerre",
+  joueurs: "Joueurs en ligne",
+  elimines: "Zombies éliminés",
+  restants: "Zombies restants",
+  communes: "Communes reprises",
+  cadence: "Vitesse du temps",
 };
 
 export const scenario = [
