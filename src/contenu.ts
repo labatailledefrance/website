@@ -40,8 +40,8 @@ export const accroche = {
 
 // Vidéo de l'accueil, sur YouTube.
 export const video = {
-  id: "65mEfcWHKu8",
-  titre: "La Bataille de France : débarquement de Roscanvel",
+  id: "niLUh32XcdM",
+  titre: "La Bataille de France : trailer de sortie de la beta",
 };
 
 // Chiffres de la partie en cours, sur l'accueil (Partie.tsx).
