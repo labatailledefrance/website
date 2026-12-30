@@ -124,7 +124,7 @@ export const depots = [
   { nom: "documentation", role: "Conception du jeu : scénario, unités, systèmes, problèmes ouverts" },
   { nom: "prototypes", role: "Prototypes techniques jetables" },
   { nom: "beta1-server", role: "Serveur de simulation (Bevy sans rendu)" },
-  { nom: "beta1-client", role: "Client natif Linux, Windows et macOS (Bevy), avec l'éditeur de scénario" },
+  { nom: "beta1-client", role: "Client natif Linux et Windows (Bevy), avec l'éditeur de scénario" },
   { nom: "beta1-common", role: "Code partagé : géographie, tiles, protocole" },
   { nom: "beta1-datachain", role: "Chaîne de données : IGN et INSEE vers tiles" },
   { nom: "beta1-assets", role: "Assets tiers : manifeste, téléchargement, conversion" },
@@ -139,9 +139,9 @@ export const licences = [
 
 // Une carte par système (une archive par système dans la release). Le dossier de l'archive
 // porte le nom de l'exécutable. Les
-// binaires n'ont pas de signature reconnue par Windows ni par macOS : la carte dit comment
+// binaires n'ont pas de signature reconnue par Windows : la carte dit comment
 // passer l'avertissement du premier lancement.
-function systemes(depot: string, binaire: string, application: string): Telechargement[] {
+function systemes(depot: string, binaire: string): Telechargement[] {
   const url = `${depot}/releases/latest`;
   return [
     {
@@ -158,18 +158,11 @@ function systemes(depot: string, binaire: string, application: string): Telechar
       lancer: `Extrayez le zip, ouvrez le dossier \`${binaire}\` et lancez \`${binaire}.exe\`. Il n'a pas encore de signature reconnue par Windows : à « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».`,
       url,
     },
-    {
-      systeme: "macOS",
-      detail: "Puce Apple (M1 et suivants)",
-      archive: "macos-aarch64.zip",
-      lancer: `Décompressez le zip, puis ouvrez l'application « ${application} ». Elle n'est pas encore notarisée par Apple : au premier lancement, macOS refuse de l'ouvrir ; dans Réglages Système, Confidentialité et sécurité, cliquez sur « Ouvrir quand même », puis confirmez.`,
-      url,
-    },
   ];
 }
 
 // Page Jouer.
-export const telechargements = systemes(CLIENT, "labatailledefrance", "La Bataille de France");
+export const telechargements = systemes(CLIENT, "labatailledefrance");
 
 // Page Contribuer : l'éditeur de scénario, après l'appel aux artistes.
 export const editeur = {

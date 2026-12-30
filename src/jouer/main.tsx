@@ -11,8 +11,7 @@ monter(
     </p>
     <Telechargements liste={telechargements} quoi="le jeu" />
     <p className="texte note">
-      Une nouvelle version se décompresse par-dessus l'ancienne et garde le cache ; sous macOS, elle remplace
-      l'application, le cache étant ailleurs. La vérification de l'archive (signature, provenance) est dans le{" "}
+      Une nouvelle version se décompresse par-dessus l'ancienne et garde le cache. La vérification de l'archive (signature, provenance) est dans le{" "}
       <a href={`${CLIENT}#jouer`}>
         README<span className="lecteur"> du jeu (GitHub)</span>
       </a>
