@@ -30,8 +30,8 @@ monter(
       </ol>
       <p className="texte note">
         Volumes gardés à la désinstallation, images épinglées par digest et signées, réseau fermé par des
-        NetworkPolicies : seuls les Jobs de données sortent du cluster. Toute mise à jour du serveur remet le monde à
-        zéro.
+        NetworkPolicies : seuls les Jobs de données sortent du cluster. Une mise à jour du serveur garde la partie en
+        cours, sauf si elle change le contenu du jeu ou la forme de ses sauvegardes.
       </p>
     </section>
 
